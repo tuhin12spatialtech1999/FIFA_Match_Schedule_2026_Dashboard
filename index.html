@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_162f96e952dcda2cb122f47cdc7929ea {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+    .leaflet-container { font-family: 'Montserrat', sans-serif !important; }
+
+    .map-title {
+        position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+        z-index: 1000; background: rgba(10, 15, 30, 0.95); color: #ffffff;
+        padding: 14px 36px; border-radius: 40px; font-weight: 800; font-size: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7); border: 2px solid #00f0ff;
+        text-transform: uppercase; letter-spacing: 1.5px; text-align: center; white-space: nowrap;
+    }
+
+    /* Dedicated Legend Access Overlay System */
+    .menu-trigger-container {
+        position: fixed; left: 25px; top: 120px; z-index: 1000;
+        display: flex; flex-direction: column; gap: 12px;
+    }
+    .menu-btn {
+        background: #0a0f1e; color: #ffffff; border: 2px solid #0055ff;
+        padding: 12px 20px; font-weight: 700; border-radius: 12px; cursor: pointer;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.5); font-size: 13px; text-transform: uppercase;
+        letter-spacing: 0.5px; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;
+    }
+    .menu-btn:hover { border-color: #00f0ff; box-shadow: 0 0 15px rgba(0,240,255,0.6); transform: translateY(-2px); }
+
+    /* Clean Control Window Context Blocks - Strictly Off by Default */
+    .control-panel {
+        position: fixed; left: 25px; top: 185px; z-index: 1000;
+        background: rgba(10, 15, 30, 0.98); border: 2.5px solid #00f0ff;
+        border-radius: 20px; padding: 22px; width: 350px; max-height: 65vh; overflow-y: auto;
+        box-shadow: 5px 10px 35px rgba(0,0,0,0.8); color: #ffffff;
+        display: none; 
+    }
+    .panel-close-btn {
+        float: right; background: none; border: none; color: #ef4444;
+        font-size: 18px; font-weight: bold; cursor: pointer;
+    }
+    .panel-title { font-weight: 800; font-size: 15px; text-transform: uppercase; color: #00f0ff; margin-bottom: 15px; letter-spacing: 0.5px; }
+    .stage-section { margin-bottom: 15px; }
+    .stage-header { font-weight: 700; font-size: 13px; color: #38bdf8; text-transform: uppercase; border-bottom: 1px solid #1e293b; padding-bottom: 4px; margin-bottom: 8px; }
+    .date-grid { display: flex; flex-direction: column; gap: 6px; }
+    
+    .date-row-btn {
+        padding: 10px 12px; background: rgba(30, 41, 59, 0.6); border-radius: 8px; cursor: pointer;
+        transition: all 0.2s ease; border: 1.5px solid transparent; font-size: 12px; font-weight: 600;
+        display: flex; justify-content: space-between; align-items: center; color: #f1f5f9;
+    }
+    .date-row-btn:hover { background: #1e293b; border-color: #00f0ff; }
+    
+    .date-dropdown-content {
+        display: none; flex-direction: column; gap: 8px; padding: 10px; background: rgba(15, 23, 42, 0.8); 
+        border-radius: 8px; margin-top: 4px; border: 1px dashed #334155;
+    }
+    .date-dropdown-content.active { display: flex; animation: slideDown 0.25s ease; }
+
+    .panel-match-card {
+        padding: 10px; background: rgba(2, 6, 23, 0.6); border-left: 3px solid #00f0ff; border-radius: 4px; font-size: 11px; line-height: 1.4;
+    }
+    .panel-match-title { color: #facc15; font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+    .panel-match-venue { color: #94a3b8; font-size: 10px; margin-bottom: 4px; cursor: pointer; display: inline-block; }
+    .panel-match-venue:hover { color: #00f0ff; text-decoration: underline; }
+
+    /* Interactive Schedule Popup Card Styling */
+    .stadium-popup { color: #0f172a; min-width: 290px; font-family: 'Montserrat', sans-serif; }
+    .stadium-popup h3 { margin: 0 0 6px 0; font-size: 15px; font-weight: 800; color: #1e3a8a; border-bottom: 2px solid #0055ff; padding-bottom: 6px; }
+    .date-link {
+        display: block; padding: 8px 12px; margin: 6px 0; background: #f8fafc;
+        border-left: 4px solid #0055ff; border-radius: 0 6px 6px 0; text-decoration: none;
+        color: #334155; font-weight: 700; font-size: 12px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .date-link:hover { background: #e2e8f0; color: #0055ff; transform: scale(1.02); }
+    .match-details-card {
+        display: none; margin-top: 8px; padding: 12px; background: #f0fdf4;
+        border: 1.5px solid #bbf7d0; border-radius: 10px; font-size: 12px; line-height: 1.5;
+    }
+    .match-details-card.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<div class="map-title">FIFA World Cup 2026 Match Schedule Dashboard</div>
+
+<div class="menu-trigger-container">
+    <button class="menu-btn" onclick="openPanel('calendar-panel')">📅 Match Calendar</button>
+</div>
+
+<div id="calendar-panel" class="control-panel">
+    <button class="panel-close-btn" onclick="closePanel('calendar-panel')">×</button>
+    <div class="panel-title">Tournament Schedule</div>
+<div class="stage-section">
+<div class="stage-header">Group Stage</div>
+<div class="date-grid">
+
+        <div class="date-row-btn" onclick="toggleDropdown(0)">
+            <span>📅 June 11, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-0" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Mexico vs South Africa</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(19.303, -99.1505, 14); event.stopPropagation();">🏟️ Mexico City (Mexico City Stadium (Estadio Azteca))</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group A</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 12)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Korea Republic vs Czechia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(20.6819, -103.4627, 14); event.stopPropagation();">🏟️ Guadalajara (Guadalajara Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group A</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jun 12)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(1)">
+            <span>📅 June 12, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-1" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">USA vs Paraguay</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group D</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jun 13)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Canada vs Bosnia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(43.6328, -79.4186, 14); event.stopPropagation();">🏟️ Toronto (Toronto Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group B</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 13)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(2)">
+            <span>📅 June 13, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-2" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Brazil vs Morocco</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group C</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jun 14)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Haiti vs Scotland</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(42.0909, -71.2643, 14); event.stopPropagation();">🏟️ Foxborough (Boston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group C</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jun 14)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Qatar vs Switzerland</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(37.4033, -121.9702, 14); event.stopPropagation();">🏟️ Santa Clara (San Francisco Bay Area Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group B</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 14)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Australia vs Türkiye</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(49.2768, -123.112, 14); event.stopPropagation();">🏟️ Vancouver (BC Place Vancouver)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group D</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 12:00 AM ET</span>
+                        <span>⏰ <b>IST:</b> 9:30 AM IST</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(3)">
+            <span>📅 June 14, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-3" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Netherlands vs Japan</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group F</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jun 15)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Germany vs Curaçao</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(29.6847, -95.4082, 14); event.stopPropagation();">🏟️ Houston (Houston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group E</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 1:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 10:30 PM IST</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Côte d'Ivoire vs Ecuador</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.9008, -75.1675, 14); event.stopPropagation();">🏟️ Philadelphia (Philadelphia Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group E</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 11:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 8:30 AM IST (Jun 15)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Sweden vs Tunisia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.6691, -100.2444, 14); event.stopPropagation();">🏟️ Monterrey (Monterrey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group F</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jun 15)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(4)">
+            <span>📅 June 15, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-4" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Iran vs New Zealand</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group G</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jun 16)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Saudi Arabia vs Uruguay</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.958, -80.2389, 14); event.stopPropagation();">🏟️ Miami Gardens (Miami Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group H</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jun 16)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Spain vs Cabo Verde</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.7554, -84.401, 14); event.stopPropagation();">🏟️ Atlanta (Atlanta Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group H</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 12:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 9:30 PM IST</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Belgium vs Egypt</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(47.5952, -122.3316, 14); event.stopPropagation();">🏟️ Seattle (Seattle Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group G</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 16)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(5)">
+            <span>📅 June 16, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-5" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">France vs Senegal</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group I</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 17)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Iraq vs Norway</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(42.0909, -71.2643, 14); event.stopPropagation();">🏟️ Foxborough (Boston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group I</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jun 17)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Austria vs Jordan</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(37.4033, -121.9702, 14); event.stopPropagation();">🏟️ Santa Clara (San Francisco Bay Area Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group J</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 12:00 AM ET</span>
+                        <span>⏰ <b>IST:</b> 9:30 AM IST</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Argentina vs Algeria</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.0489, -94.4839, 14); event.stopPropagation();">🏟️ Kansas City (Kansas City Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group J</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jun 17)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(6)">
+            <span>📅 June 17, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">3 Matches</span>
+        </div>
+        <div id="drop-6" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Ghana vs Panama</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(43.6328, -79.4186, 14); event.stopPropagation();">🏟️ Toronto (Toronto Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group L</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jun 18)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">England vs Croatia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group L</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jun 18)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Portugal vs Congo DR</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(29.6847, -95.4082, 14); event.stopPropagation();">🏟️ Houston (Houston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group K</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 1:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 10:30 PM IST</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(7)">
+            <span>📅 June 18, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-7" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Switzerland vs Bosnia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group B</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jun 19)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Uzbekistan vs Colombia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(19.303, -99.1505, 14); event.stopPropagation();">🏟️ Mexico City (Mexico City Stadium (Estadio Azteca))</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group K</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 2:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 11:30 PM IST</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Czechia vs South Africa</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.7554, -84.401, 14); event.stopPropagation();">🏟️ Atlanta (Atlanta Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group A</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 12:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 9:30 PM IST</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Canada vs Qatar</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(49.2768, -123.112, 14); event.stopPropagation();">🏟️ Vancouver (BC Place Vancouver)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group B</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jun 19)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(8)">
+            <span>📅 June 19, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">5 Matches</span>
+        </div>
+        <div id="drop-8" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Scotland vs Morocco</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(42.0909, -71.2643, 14); event.stopPropagation();">🏟️ Foxborough (Boston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group C</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jun 20)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Türkiye vs Paraguay</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(37.4033, -121.9702, 14); event.stopPropagation();">🏟️ Santa Clara (San Francisco Bay Area Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group D</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jun 20)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">USA vs Australia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(47.5952, -122.3316, 14); event.stopPropagation();">🏟️ Seattle (Seattle Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group D</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jun 20)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Brazil vs Haiti</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.9008, -75.1675, 14); event.stopPropagation();">🏟️ Philadelphia (Philadelphia Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group C</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 20)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Mexico vs Korea Republic</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(20.6819, -103.4627, 14); event.stopPropagation();">🏟️ Guadalajara (Guadalajara Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group A</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 1:00 AM ET</span>
+                        <span>⏰ <b>IST:</b> 10:30 AM IST</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(9)">
+            <span>📅 June 20, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-9" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Germany vs Côte d'Ivoire</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(43.6328, -79.4186, 14); event.stopPropagation();">🏟️ Toronto (Toronto Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group E</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 8:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 5:30 AM IST (Jun 21)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Netherlands vs Sweden</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(29.6847, -95.4082, 14); event.stopPropagation();">🏟️ Houston (Houston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group F</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jun 21)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Ecuador vs Curaçao</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.0489, -94.4839, 14); event.stopPropagation();">🏟️ Kansas City (Kansas City Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group E</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 8:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 5:30 AM IST (Jun 21)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Tunisia vs Japan</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.6691, -100.2444, 14); event.stopPropagation();">🏟️ Monterrey (Monterrey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group F</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 11:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 8:30 AM IST (Jun 21)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(10)">
+            <span>📅 June 21, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">3 Matches</span>
+        </div>
+        <div id="drop-10" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Uruguay vs Cabo Verde</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.958, -80.2389, 14); event.stopPropagation();">🏟️ Miami Gardens (Miami Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group H</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jun 22)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Spain vs Saudi Arabia</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.7554, -84.401, 14); event.stopPropagation();">🏟️ Atlanta (Atlanta Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group H</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jun 22)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">New Zealand vs Egypt</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(49.2768, -123.112, 14); event.stopPropagation();">🏟️ Vancouver (BC Place Vancouver)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group G</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jun 22)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(11)">
+            <span>📅 June 22, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-11" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group C 2nd vs Group I 3rd</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Knockout Bracket</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jun 23)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(12)">
+            <span>📅 June 23, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-12" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Colombia vs Congo DR</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(20.6819, -103.4627, 14); event.stopPropagation();">🏟️ Guadalajara (Guadalajara Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group K</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jun 24)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(13)">
+            <span>📅 June 24, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-13" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Czechia vs Mexico</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(19.303, -99.1505, 14); event.stopPropagation();">🏟️ Mexico City (Mexico City Stadium (Estadio Azteca))</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group A</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jun 25)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Scotland vs Brazil</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.958, -80.2389, 14); event.stopPropagation();">🏟️ Miami Gardens (Miami Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group C</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 25)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Bosnia vs Qatar</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(47.5952, -122.3316, 14); event.stopPropagation();">🏟️ Seattle (Seattle Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group B</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jun 25)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">South Africa vs Korea Republic</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.6691, -100.2444, 14); event.stopPropagation();">🏟️ Monterrey (Monterrey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group A</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jun 25)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(14)">
+            <span>📅 June 25, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">5 Matches</span>
+        </div>
+        <div id="drop-14" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Ecuador vs Germany</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group E</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jun 26)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Türkiye vs USA</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group D</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:30 PM ET</span>
+                        <span>⏰ <b>IST:</b> 8:00 AM IST (Jun 26)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Japan vs Sweden</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group F</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jun 26)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Tunisia vs Netherlands</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.0489, -94.4839, 14); event.stopPropagation();">🏟️ Kansas City (Kansas City Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group F</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jun 26)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Curaçao vs Côte d'Ivoire</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.9008, -75.1675, 14); event.stopPropagation();">🏟️ Philadelphia (Philadelphia Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Group E</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jun 26)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(15)">
+            <span>📅 June 26, 2026</span>
+            <span style="font-size:10px; color:#64748b;">Rest Day</span>
+        </div>
+        <div id="drop-15" class="date-dropdown-content">
+        <div style="font-size:11px; color:#64748b; font-style:italic; text-align:center; padding:5px;">No matches scheduled on this date.</div></div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(16)">
+            <span>📅 June 27, 2026</span>
+            <span style="font-size:10px; color:#64748b;">Rest Day</span>
+        </div>
+        <div id="drop-16" class="date-dropdown-content">
+        <div style="font-size:11px; color:#64748b; font-style:italic; text-align:center; padding:5px;">No matches scheduled on this date.</div></div>
+</div>
+</div>
+<div class="stage-section">
+<div class="stage-header">Round of 32</div>
+<div class="date-grid">
+
+        <div class="date-row-btn" onclick="toggleDropdown(17)">
+            <span>📅 June 28, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-17" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group A 1st vs Group C 2nd</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jun 29)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group A 2nd vs Group C 1st</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(20.6819, -103.4627, 14); event.stopPropagation();">🏟️ Guadalajara (Guadalajara Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jun 29)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(18)">
+            <span>📅 June 29, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-18" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group E Winner vs Best 3rd Place (Groups A/B/C/D/F)</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(43.6328, -79.4186, 14); event.stopPropagation();">🏟️ Toronto (Toronto Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jun 30)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group A Runner-up vs Group B Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jun 30)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(19)">
+            <span>📅 June 30, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-19" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group C Winner vs Group F Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 8:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 5:30 AM IST (Jul 01)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group F Winner vs Group C Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(19.303, -99.1505, 14); event.stopPropagation();">🏟️ Mexico City (Mexico City Stadium (Estadio Azteca))</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jul 01)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(20)">
+            <span>📅 July 01, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-20" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group E Runner-up vs Group I Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(29.6847, -95.4082, 14); event.stopPropagation();">🏟️ Houston (Houston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jul 02)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group I Winner vs Best 3rd Place (Groups C/D/F/G/H)</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(42.0909, -71.2643, 14); event.stopPropagation();">🏟️ Foxborough (Boston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jul 02)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(21)">
+            <span>📅 July 02, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-21" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group A Winner vs Best 3rd Place (Groups C/E/F/H/I)</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 8:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 5:30 AM IST (Jul 03)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group L Winner vs Best 3rd Place (Groups E/H/I/J/K)</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(47.5952, -122.3316, 14); event.stopPropagation();">🏟️ Seattle (Seattle Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 7:30 AM IST (Jul 03)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(22)">
+            <span>📅 July 03, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-22" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group D Winner vs Group G Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jul 04)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group H Winner vs Group J Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.958, -80.2389, 14); event.stopPropagation();">🏟️ Miami Gardens (Miami Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jul 04)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group G Winner vs Best 3rd Place (Groups B/C/F/I/J)</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.0489, -94.4839, 14); event.stopPropagation();">🏟️ Kansas City (Kansas City Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jul 04)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group K Runner-up vs Group L Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(39.9008, -75.1675, 14); event.stopPropagation();">🏟️ Philadelphia (Philadelphia Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jul 01)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(23)">
+            <span>📅 July 04, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">4 Matches</span>
+        </div>
+        <div id="drop-23" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group B Winner vs Best 3rd Place (Groups A/C/D/G/H)</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(29.6847, -95.4082, 14); event.stopPropagation();">🏟️ Houston (Houston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jul 05)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group J Winner vs Group H Runner-up</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(37.4033, -121.9702, 14); event.stopPropagation();">🏟️ Santa Clara (San Francisco Bay Area Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jul 05)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group D Runner-up vs Group G Winner</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(49.2768, -123.112, 14); event.stopPropagation();">🏟️ Vancouver (BC Place Vancouver)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 10:30 PM ET</span>
+                        <span>⏰ <b>IST:</b> 8:00 AM IST (Jul 03)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Group K Winner vs Best 3rd Place (Groups D/E/I/J/L)</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.6691, -100.2444, 14); event.stopPropagation();">🏟️ Monterrey (Monterrey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jun 30)</span>
+                    </div>
+                </div>
+                </div>
+</div>
+</div>
+<div class="stage-section">
+<div class="stage-header">Round of 16</div>
+<div class="date-grid">
+
+        <div class="date-row-btn" onclick="toggleDropdown(24)">
+            <span>📅 July 04, 2026</span>
+            <span style="font-size:10px; color:#64748b;">Rest Day</span>
+        </div>
+        <div id="drop-24" class="date-dropdown-content">
+        <div style="font-size:11px; color:#64748b; font-style:italic; text-align:center; padding:5px;">No matches scheduled on this date.</div></div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(25)">
+            <span>📅 July 05, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-25" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 73 vs Winner Match 74</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jul 06)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 75 vs Winner Match 76</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(19.303, -99.1505, 14); event.stopPropagation();">🏟️ Mexico City (Mexico City Stadium (Estadio Azteca))</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jul 06)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(26)">
+            <span>📅 July 06, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-26" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 77 vs Winner Match 78</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jul 07)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 79 vs Winner Match 80</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(47.5952, -122.3316, 14); event.stopPropagation();">🏟️ Seattle (Seattle Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jul 07)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(27)">
+            <span>📅 July 07, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">3 Matches</span>
+        </div>
+        <div id="drop-27" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 81 vs Winner Match 82</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 9:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 6:30 AM IST (Jul 08)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 83 vs Winner Match 84</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.7554, -84.401, 14); event.stopPropagation();">🏟️ Atlanta (Atlanta Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jul 08)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 85 vs Winner Match 86</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(49.2768, -123.112, 14); event.stopPropagation();">🏟️ Vancouver (BC Place Vancouver)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 11:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 8:30 AM IST (Jul 08)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(28)">
+            <span>📅 July 08, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-28" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Match 87 vs Winner Match 88</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.6691, -100.2444, 14); event.stopPropagation();">🏟️ Monterrey (Monterrey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jul 09)</span>
+                    </div>
+                </div>
+                </div>
+</div>
+</div>
+<div class="stage-section">
+<div class="stage-header">Quarter-Final</div>
+<div class="date-grid">
+
+        <div class="date-row-btn" onclick="toggleDropdown(29)">
+            <span>📅 July 09, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-29" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner R16 Match 89 vs Winner R16 Match 90</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(42.0909, -71.2643, 14); event.stopPropagation();">🏟️ Foxborough (Boston Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 7:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 4:30 AM IST (Jul 10)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(30)">
+            <span>📅 July 10, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-30" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner R16 Match 91 vs Winner R16 Match 92</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.9534, -118.339, 14); event.stopPropagation();">🏟️ Inglewood (Los Angeles Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 8:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 5:30 AM IST (Jul 11)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner R16 Match 93 vs Winner R16 Match 94</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 5:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 2:30 AM IST (Jul 11)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(31)">
+            <span>📅 July 11, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">2 Matches</span>
+        </div>
+        <div id="drop-31" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner R16 Match 95 vs Winner R16 Match 96</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 6:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 3:30 AM IST (Jul 12)</span>
+                    </div>
+                </div>
+                
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner R16 Match 95 vs Winner R16 Match 96</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.958, -80.2389, 14); event.stopPropagation();">🏟️ Miami Gardens (Miami Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 3:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 12:30 AM IST (Jul 12)</span>
+                    </div>
+                </div>
+                </div>
+</div>
+</div>
+<div class="stage-section">
+<div class="stage-header">Semi-Final</div>
+<div class="date-grid">
+
+        <div class="date-row-btn" onclick="toggleDropdown(32)">
+            <span>📅 July 14, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-32" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Quarter-final 97 vs Winner Quarter-final 98</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(32.7473, -97.0945, 14); event.stopPropagation();">🏟️ Arlington (Dallas Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 8:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 5:30 AM IST (Jul 15)</span>
+                    </div>
+                </div>
+                </div>
+
+        <div class="date-row-btn" onclick="toggleDropdown(33)">
+            <span>📅 July 15, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-33" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Quarter-final 99 vs Winner Quarter-final 100</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(33.7554, -84.401, 14); event.stopPropagation();">🏟️ Atlanta (Atlanta Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Elimination Stage</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 8:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 5:30 AM IST (Jul 16)</span>
+                    </div>
+                </div>
+                </div>
+</div>
+</div>
+<div class="stage-section">
+<div class="stage-header">Third Place Play-off</div>
+<div class="date-grid">
+
+        <div class="date-row-btn" onclick="toggleDropdown(34)">
+            <span>📅 July 18, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-34" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Loser Semi-final 101 vs Loser Semi-final 102</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(25.958, -80.2389, 14); event.stopPropagation();">🏟️ Miami Gardens (Miami Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Bronze Final</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jul 19)</span>
+                    </div>
+                </div>
+                </div>
+</div>
+</div>
+<div class="stage-section">
+<div class="stage-header">Final</div>
+<div class="date-grid">
+
+        <div class="date-row-btn" onclick="toggleDropdown(35)">
+            <span>📅 July 19, 2026</span>
+            <span style="font-size:10px; background:#1e293b; padding:1px 6px; border-radius:10px; color:#38bdf8;">1 Match</span>
+        </div>
+        <div id="drop-35" class="date-dropdown-content">
+        
+                <div class="panel-match-card">
+                    <div class="panel-match-title">Winner Semi-final 101 vs Winner Semi-final 102</div>
+                    <div class="panel-match-venue" onclick="flyToLoc(40.8135, -74.0745, 14); event.stopPropagation();">🏟️ East Rutherford (New York New Jersey Stadium)</div>
+                    <div style="color:#e2e8f0; margin-top:2px;"><b>Context:</b> Championship Lineup</div>
+                    <div style="display:flex; flex-direction:column; gap:1px; margin-top:4px; padding-top:4px; border-top:1px dashed #334155; color:#94a3b8; font-size:10px;">
+                        <span>⏰ <b>USA:</b> 4:00 PM ET</span>
+                        <span>⏰ <b>IST:</b> 1:30 AM IST (Jul 20)</span>
+                    </div>
+                </div>
+                </div>
+</div>
+</div>
+
+</div>
+
+<script>
+    function openPanel(panelId) {
+        var panel = document.getElementById(panelId);
+        var currentDisplay = panel.style.display;
+        if (currentDisplay === 'none' || currentDisplay === '') {
+            panel.style.display = 'block';
+        } else {
+            panel.style.display = 'none';
+        }
+    }
+
+    function closePanel(panelId) {
+        document.getElementById(panelId).style.display = 'none';
+    }
+
+    function toggleDropdown(idx) {
+        var drop = document.getElementById('drop-' + idx);
+        if(drop.classList.contains('active')) {
+            drop.classList.remove('active');
+        } else {
+            // Close other dropdowns to keep UI clean
+            document.querySelectorAll('.date-dropdown-content').forEach(d => d.classList.remove('active'));
+            drop.classList.add('active');
+        }
+    }
+
+    function flyToLoc(lat, lon, zoom) {
+        for (var key in window) {
+            if (window[key] instanceof L.Map) {
+                window[key].flyTo([lat, lon], zoom, { animate: true, duration: 2.2 });
+                break;
+            }
+        }
+    }
+
+    function toggleMatch(stadiumIdx, matchIdx) {
+        var element = document.getElementById('details-' + stadiumIdx + '-' + matchIdx);
+        if(element.classList.contains('active')) {
+            element.classList.remove('active');
+        } else {
+            document.querySelectorAll('.match-details-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+        }
+    }
+</script>
+    
+            <div class="folium-map" id="map_162f96e952dcda2cb122f47cdc7929ea" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_162f96e952dcda2cb122f47cdc7929ea = L.map(
+                "map_162f96e952dcda2cb122f47cdc7929ea",
+                {
+                    center: [37.0902, -95.7129],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_05b701c2cb29209a57327c00fd6c9cb8 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri World Imagery",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_05b701c2cb29209a57327c00fd6c9cb8.addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var marker_fe3db9ddab20beed0d5a9125ef89ea64 = L.marker(
+                [40.8135, -74.0745],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_d5cb834f79ffe5066d60fe4d8b87067c = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_7c4683da9d8f1aa97a8628be21c2ceaf = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_8a399cfb623a787e789984e55dbb805d = $(`<div id="html_8a399cfb623a787e789984e55dbb805d" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>New York New Jersey Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 East Rutherford, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(0, 0)">📅 June 13 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-0-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Brazil vs Morocco</strong>             <b>Bracket Context:</b> Group C<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jun 14)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(0, 1)">📅 June 16 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-0-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">France vs Senegal</strong>             <b>Bracket Context:</b> Group I<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 17)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(0, 2)">📅 June 22 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-0-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group C 2nd vs Group I 3rd</strong>             <b>Bracket Context:</b> Knockout Bracket<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jun 23)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(0, 3)">📅 June 25 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-0-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Ecuador vs Germany</strong>             <b>Bracket Context:</b> Group E<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jun 26)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(0, 4)">📅 June 30 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-0-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group C Winner vs Group F Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 8:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 5:30 AM IST (Jul 01)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(0, 5)">📅 July 05 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-0-5" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 73 vs Winner Match 74</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jul 06)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(0, 6)">📅 July 11 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Quarter-Final</span></a>         <div id="details-0-6" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner R16 Match 95 vs Winner R16 Match 96</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Quarter-Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jul 12)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(0, 7)">📅 July 19 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Final</span></a>         <div id="details-0-7" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Semi-final 101 vs Winner Semi-final 102</strong>             <b>Bracket Context:</b> Championship Lineup<br/>             <b>Tournament Stage:</b> Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jul 20)             </div>         </div>         </div></div>`)[0];
+                popup_7c4683da9d8f1aa97a8628be21c2ceaf.setContent(html_8a399cfb623a787e789984e55dbb805d);
+            
+        
+
+        marker_fe3db9ddab20beed0d5a9125ef89ea64.bindPopup(popup_7c4683da9d8f1aa97a8628be21c2ceaf)
+        ;
+
+        
+    
+    
+            marker_fe3db9ddab20beed0d5a9125ef89ea64.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: New York New Jersey Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fe3db9ddab20beed0d5a9125ef89ea64.setIcon(div_icon_d5cb834f79ffe5066d60fe4d8b87067c);
+            
+    
+            var marker_f2de8125900bc7aa3115b5f59873d98f = L.marker(
+                [33.9534, -118.339],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_535a5369a6564a9d9837bcaed8b8569d = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_21c57e53031c91890f14dc2bd948f601 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_991d21b35c4b4ca423aa9689a6c9e27c = $(`<div id="html_991d21b35c4b4ca423aa9689a6c9e27c" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Los Angeles Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Inglewood, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(1, 0)">📅 June 12 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-1-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">USA vs Paraguay</strong>             <b>Bracket Context:</b> Group D<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jun 13)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(1, 1)">📅 June 15 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-1-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Iran vs New Zealand</strong>             <b>Bracket Context:</b> Group G<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jun 16)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(1, 2)">📅 June 18 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-1-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Switzerland vs Bosnia</strong>             <b>Bracket Context:</b> Group B<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jun 19)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(1, 3)">📅 June 25 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-1-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Türkiye vs USA</strong>             <b>Bracket Context:</b> Group D<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:30 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 8:00 AM IST (Jun 26)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(1, 4)">📅 June 28 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-1-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group A 1st vs Group C 2nd</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jun 29)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(1, 5)">📅 July 02 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-1-5" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group A Winner vs Best 3rd Place (Groups C/E/F/H/I)</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 8:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 5:30 AM IST (Jul 03)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(1, 6)">📅 July 07 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-1-6" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 81 vs Winner Match 82</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jul 08)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(1, 7)">📅 July 10 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Quarter-Final</span></a>         <div id="details-1-7" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner R16 Match 91 vs Winner R16 Match 92</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Quarter-Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 8:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 5:30 AM IST (Jul 11)             </div>         </div>         </div></div>`)[0];
+                popup_21c57e53031c91890f14dc2bd948f601.setContent(html_991d21b35c4b4ca423aa9689a6c9e27c);
+            
+        
+
+        marker_f2de8125900bc7aa3115b5f59873d98f.bindPopup(popup_21c57e53031c91890f14dc2bd948f601)
+        ;
+
+        
+    
+    
+            marker_f2de8125900bc7aa3115b5f59873d98f.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Los Angeles Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f2de8125900bc7aa3115b5f59873d98f.setIcon(div_icon_535a5369a6564a9d9837bcaed8b8569d);
+            
+    
+            var marker_236e09db9917ea17f485a1f1b9b97968 = L.marker(
+                [19.303, -99.1505],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_d8d1e69ff2718d0330a73f0aa34ea1d6 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_225b8f64c4ad6be59e3dbcf90b606b7d = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_f6478932d3613f116cfc491598fb6799 = $(`<div id="html_f6478932d3613f116cfc491598fb6799" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Mexico City Stadium (Estadio Azteca)</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Mexico City, Mexico</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(2, 0)">📅 June 11 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-2-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Mexico vs South Africa</strong>             <b>Bracket Context:</b> Group A<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 12)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(2, 1)">📅 June 18 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-2-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Uzbekistan vs Colombia</strong>             <b>Bracket Context:</b> Group K<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 2:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 11:30 PM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(2, 2)">📅 June 24 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-2-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Czechia vs Mexico</strong>             <b>Bracket Context:</b> Group A<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jun 25)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(2, 3)">📅 June 30 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-2-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group F Winner vs Group C Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jul 01)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(2, 4)">📅 July 05 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-2-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 75 vs Winner Match 76</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jul 06)             </div>         </div>         </div></div>`)[0];
+                popup_225b8f64c4ad6be59e3dbcf90b606b7d.setContent(html_f6478932d3613f116cfc491598fb6799);
+            
+        
+
+        marker_236e09db9917ea17f485a1f1b9b97968.bindPopup(popup_225b8f64c4ad6be59e3dbcf90b606b7d)
+        ;
+
+        
+    
+    
+            marker_236e09db9917ea17f485a1f1b9b97968.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Mexico City Stadium (Estadio Azteca)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_236e09db9917ea17f485a1f1b9b97968.setIcon(div_icon_d8d1e69ff2718d0330a73f0aa34ea1d6);
+            
+    
+            var marker_92d57a916b1d7d350cdf612047bdfc00 = L.marker(
+                [43.6328, -79.4186],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_4e021c36aa7b062a001e223fed7b0c67 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_5354c20009be6416d85a1cebf251202f = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_51b7664b70e1c086891340a509b9264a = $(`<div id="html_51b7664b70e1c086891340a509b9264a" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Toronto Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Toronto, Canada</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(3, 0)">📅 June 12 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-3-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Canada vs Bosnia</strong>             <b>Bracket Context:</b> Group B<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 13)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(3, 1)">📅 June 17 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-3-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Ghana vs Panama</strong>             <b>Bracket Context:</b> Group L<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jun 18)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(3, 2)">📅 June 20 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-3-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Germany vs Côte d'Ivoire</strong>             <b>Bracket Context:</b> Group E<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 8:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 5:30 AM IST (Jun 21)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(3, 3)">📅 June 29 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-3-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group E Winner vs Best 3rd Place (Groups A/B/C/D/F)</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 30)             </div>         </div>         </div></div>`)[0];
+                popup_5354c20009be6416d85a1cebf251202f.setContent(html_51b7664b70e1c086891340a509b9264a);
+            
+        
+
+        marker_92d57a916b1d7d350cdf612047bdfc00.bindPopup(popup_5354c20009be6416d85a1cebf251202f)
+        ;
+
+        
+    
+    
+            marker_92d57a916b1d7d350cdf612047bdfc00.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Toronto Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_92d57a916b1d7d350cdf612047bdfc00.setIcon(div_icon_4e021c36aa7b062a001e223fed7b0c67);
+            
+    
+            var marker_ab3c60e8408f4ad79be68a130291029e = L.marker(
+                [32.7473, -97.0945],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_ece9fa7c8787365bc2bf724dc0a57a55 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_24b8823f1c0202d0f89a8a8a1a8e2762 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_e0fca09646a72ec207a631f56ea330b6 = $(`<div id="html_e0fca09646a72ec207a631f56ea330b6" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Dallas Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Arlington, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(4, 0)">📅 June 14 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-4-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Netherlands vs Japan</strong>             <b>Bracket Context:</b> Group F<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jun 15)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(4, 1)">📅 June 17 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-4-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">England vs Croatia</strong>             <b>Bracket Context:</b> Group L<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jun 18)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(4, 2)">📅 June 25 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-4-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Japan vs Sweden</strong>             <b>Bracket Context:</b> Group F<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jun 26)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(4, 3)">📅 June 29 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-4-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group A Runner-up vs Group B Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jun 30)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(4, 4)">📅 July 03 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-4-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group D Winner vs Group G Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jul 04)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(4, 5)">📅 July 06 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-4-5" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 77 vs Winner Match 78</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jul 07)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(4, 6)">📅 July 10 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Quarter-Final</span></a>         <div id="details-4-6" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner R16 Match 93 vs Winner R16 Match 94</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Quarter-Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jul 11)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(4, 7)">📅 July 14 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Semi-Final</span></a>         <div id="details-4-7" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Quarter-final 97 vs Winner Quarter-final 98</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Semi-Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 8:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 5:30 AM IST (Jul 15)             </div>         </div>         </div></div>`)[0];
+                popup_24b8823f1c0202d0f89a8a8a1a8e2762.setContent(html_e0fca09646a72ec207a631f56ea330b6);
+            
+        
+
+        marker_ab3c60e8408f4ad79be68a130291029e.bindPopup(popup_24b8823f1c0202d0f89a8a8a1a8e2762)
+        ;
+
+        
+    
+    
+            marker_ab3c60e8408f4ad79be68a130291029e.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Dallas Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ab3c60e8408f4ad79be68a130291029e.setIcon(div_icon_ece9fa7c8787365bc2bf724dc0a57a55);
+            
+    
+            var marker_84251fc7d0e3aefd58096cf54918729e = L.marker(
+                [29.6847, -95.4082],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_489500b18294bfa052a526fd1e5f3170 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_5076ed6163963ba29e55468e27984bbe = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_96a445f812f5db87e73c856b7d5099d2 = $(`<div id="html_96a445f812f5db87e73c856b7d5099d2" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Houston Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Houston, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(5, 0)">📅 June 14 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-5-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Germany vs Curaçao</strong>             <b>Bracket Context:</b> Group E<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 1:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 10:30 PM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(5, 1)">📅 June 17 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-5-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Portugal vs Congo DR</strong>             <b>Bracket Context:</b> Group K<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 1:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 10:30 PM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(5, 2)">📅 June 20 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-5-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Netherlands vs Sweden</strong>             <b>Bracket Context:</b> Group F<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jun 21)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(5, 3)">📅 July 01 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-5-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group E Runner-up vs Group I Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jul 02)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(5, 4)">📅 July 04 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-5-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group B Winner vs Best 3rd Place (Groups A/C/D/G/H)</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jul 05)             </div>         </div>         </div></div>`)[0];
+                popup_5076ed6163963ba29e55468e27984bbe.setContent(html_96a445f812f5db87e73c856b7d5099d2);
+            
+        
+
+        marker_84251fc7d0e3aefd58096cf54918729e.bindPopup(popup_5076ed6163963ba29e55468e27984bbe)
+        ;
+
+        
+    
+    
+            marker_84251fc7d0e3aefd58096cf54918729e.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Houston Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_84251fc7d0e3aefd58096cf54918729e.setIcon(div_icon_489500b18294bfa052a526fd1e5f3170);
+            
+    
+            var marker_542d45b80380cf72aefa29c280c5d8f4 = L.marker(
+                [42.0909, -71.2643],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_005f56344093a403b706157f372be506 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_f1e3a5d868fcc7e5500ccfec0ff0282a = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_b1d36c13ccbc62ccc1f984c96316dc59 = $(`<div id="html_b1d36c13ccbc62ccc1f984c96316dc59" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Boston Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Foxborough, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(6, 0)">📅 June 13 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-6-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Haiti vs Scotland</strong>             <b>Bracket Context:</b> Group C<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jun 14)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(6, 1)">📅 June 16 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-6-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Iraq vs Norway</strong>             <b>Bracket Context:</b> Group I<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jun 17)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(6, 2)">📅 June 19 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-6-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Scotland vs Morocco</strong>             <b>Bracket Context:</b> Group C<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jun 20)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(6, 3)">📅 July 01 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-6-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group I Winner vs Best 3rd Place (Groups C/D/F/G/H)</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jul 02)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(6, 4)">📅 July 09 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Quarter-Final</span></a>         <div id="details-6-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner R16 Match 89 vs Winner R16 Match 90</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Quarter-Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jul 10)             </div>         </div>         </div></div>`)[0];
+                popup_f1e3a5d868fcc7e5500ccfec0ff0282a.setContent(html_b1d36c13ccbc62ccc1f984c96316dc59);
+            
+        
+
+        marker_542d45b80380cf72aefa29c280c5d8f4.bindPopup(popup_f1e3a5d868fcc7e5500ccfec0ff0282a)
+        ;
+
+        
+    
+    
+            marker_542d45b80380cf72aefa29c280c5d8f4.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Boston Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_542d45b80380cf72aefa29c280c5d8f4.setIcon(div_icon_005f56344093a403b706157f372be506);
+            
+    
+            var marker_a002021821ee7744138b3455c2297c8b = L.marker(
+                [25.958, -80.2389],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_6294114c3300bca642475b48c26c1a29 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_c33934d9683dbc270d21dfd3d56ddc54 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_293e3c4b2d323fd8d571db7abda87598 = $(`<div id="html_293e3c4b2d323fd8d571db7abda87598" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Miami Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Miami Gardens, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(7, 0)">📅 June 15 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-7-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Saudi Arabia vs Uruguay</strong>             <b>Bracket Context:</b> Group H<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jun 16)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(7, 1)">📅 June 21 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-7-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Uruguay vs Cabo Verde</strong>             <b>Bracket Context:</b> Group H<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jun 22)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(7, 2)">📅 June 24 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-7-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Scotland vs Brazil</strong>             <b>Bracket Context:</b> Group C<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 25)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(7, 3)">📅 July 03 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-7-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group H Winner vs Group J Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jul 04)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(7, 4)">📅 July 11 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Quarter-Final</span></a>         <div id="details-7-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner R16 Match 95 vs Winner R16 Match 96</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Quarter-Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jul 12)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(7, 5)">📅 July 18 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Third Place Play-off</span></a>         <div id="details-7-5" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Loser Semi-final 101 vs Loser Semi-final 102</strong>             <b>Bracket Context:</b> Bronze Final<br/>             <b>Tournament Stage:</b> Third Place Play-off<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jul 19)             </div>         </div>         </div></div>`)[0];
+                popup_c33934d9683dbc270d21dfd3d56ddc54.setContent(html_293e3c4b2d323fd8d571db7abda87598);
+            
+        
+
+        marker_a002021821ee7744138b3455c2297c8b.bindPopup(popup_c33934d9683dbc270d21dfd3d56ddc54)
+        ;
+
+        
+    
+    
+            marker_a002021821ee7744138b3455c2297c8b.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Miami Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a002021821ee7744138b3455c2297c8b.setIcon(div_icon_6294114c3300bca642475b48c26c1a29);
+            
+    
+            var marker_69fbc4cf5513d4ba5f6e68b5a3126920 = L.marker(
+                [33.7554, -84.401],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_5af734e67282797c59446c6b162d226a = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_4915d5387fa680e99a38d665602f39f4 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_e9e1099a599f2f4b7924daac5f2f7e56 = $(`<div id="html_e9e1099a599f2f4b7924daac5f2f7e56" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Atlanta Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Atlanta, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(8, 0)">📅 June 15 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-8-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Spain vs Cabo Verde</strong>             <b>Bracket Context:</b> Group H<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 12:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 9:30 PM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(8, 1)">📅 June 18 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-8-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Czechia vs South Africa</strong>             <b>Bracket Context:</b> Group A<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 12:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 9:30 PM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(8, 2)">📅 June 21 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-8-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Spain vs Saudi Arabia</strong>             <b>Bracket Context:</b> Group H<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jun 22)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(8, 3)">📅 July 07 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-8-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 83 vs Winner Match 84</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jul 08)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(8, 4)">📅 July 15 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Semi-Final</span></a>         <div id="details-8-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Quarter-final 99 vs Winner Quarter-final 100</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Semi-Final<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 8:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 5:30 AM IST (Jul 16)             </div>         </div>         </div></div>`)[0];
+                popup_4915d5387fa680e99a38d665602f39f4.setContent(html_e9e1099a599f2f4b7924daac5f2f7e56);
+            
+        
+
+        marker_69fbc4cf5513d4ba5f6e68b5a3126920.bindPopup(popup_4915d5387fa680e99a38d665602f39f4)
+        ;
+
+        
+    
+    
+            marker_69fbc4cf5513d4ba5f6e68b5a3126920.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Atlanta Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_69fbc4cf5513d4ba5f6e68b5a3126920.setIcon(div_icon_5af734e67282797c59446c6b162d226a);
+            
+    
+            var marker_ff74b6ee3083fc40dd7408741341c5c6 = L.marker(
+                [37.4033, -121.9702],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_7f38091f3b20de228847528a52b18489 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_28c6bd931d77ea423edd7c4b22ce9254 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_a74b2e5e2dcc3f6f655193f150346064 = $(`<div id="html_a74b2e5e2dcc3f6f655193f150346064" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>San Francisco Bay Area Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Santa Clara, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(9, 0)">📅 June 13 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-9-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Qatar vs Switzerland</strong>             <b>Bracket Context:</b> Group B<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 14)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(9, 1)">📅 June 16 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-9-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Austria vs Jordan</strong>             <b>Bracket Context:</b> Group J<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 12:00 AM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 9:30 AM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(9, 2)">📅 June 19 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-9-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Türkiye vs Paraguay</strong>             <b>Bracket Context:</b> Group D<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jun 20)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(9, 3)">📅 July 04 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-9-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group J Winner vs Group H Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jul 05)             </div>         </div>         </div></div>`)[0];
+                popup_28c6bd931d77ea423edd7c4b22ce9254.setContent(html_a74b2e5e2dcc3f6f655193f150346064);
+            
+        
+
+        marker_ff74b6ee3083fc40dd7408741341c5c6.bindPopup(popup_28c6bd931d77ea423edd7c4b22ce9254)
+        ;
+
+        
+    
+    
+            marker_ff74b6ee3083fc40dd7408741341c5c6.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: San Francisco Bay Area Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ff74b6ee3083fc40dd7408741341c5c6.setIcon(div_icon_7f38091f3b20de228847528a52b18489);
+            
+    
+            var marker_374f8d65507f3d86e11d3ca335e5ea4d = L.marker(
+                [47.5952, -122.3316],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_8cd155508fe292e0756c9373aabe080e = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_b95a4d494ba2a2f6431e260e57e19222 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_b14cb3b956bc6d2704faccf25fce892b = $(`<div id="html_b14cb3b956bc6d2704faccf25fce892b" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Seattle Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Seattle, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(10, 0)">📅 June 15 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-10-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Belgium vs Egypt</strong>             <b>Bracket Context:</b> Group G<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 16)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(10, 1)">📅 June 19 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-10-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">USA vs Australia</strong>             <b>Bracket Context:</b> Group D<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jun 20)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(10, 2)">📅 June 24 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-10-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Bosnia vs Qatar</strong>             <b>Bracket Context:</b> Group B<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jun 25)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(10, 3)">📅 July 02 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-10-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group L Winner vs Best 3rd Place (Groups E/H/I/J/K)</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jul 03)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(10, 4)">📅 July 06 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-10-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 79 vs Winner Match 80</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jul 07)             </div>         </div>         </div></div>`)[0];
+                popup_b95a4d494ba2a2f6431e260e57e19222.setContent(html_b14cb3b956bc6d2704faccf25fce892b);
+            
+        
+
+        marker_374f8d65507f3d86e11d3ca335e5ea4d.bindPopup(popup_b95a4d494ba2a2f6431e260e57e19222)
+        ;
+
+        
+    
+    
+            marker_374f8d65507f3d86e11d3ca335e5ea4d.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Seattle Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_374f8d65507f3d86e11d3ca335e5ea4d.setIcon(div_icon_8cd155508fe292e0756c9373aabe080e);
+            
+    
+            var marker_0dd87e6997b86aa5b897d593a0c47e40 = L.marker(
+                [39.0489, -94.4839],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_0fe3a111f37aae5a389aca2450a7257c = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_b25835faa0e110f50bc22c802ed2c7e9 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_e1df5b7b6e12f231a6caf55abba6df8a = $(`<div id="html_e1df5b7b6e12f231a6caf55abba6df8a" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Kansas City Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Kansas City, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(11, 0)">📅 June 16 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-11-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Argentina vs Algeria</strong>             <b>Bracket Context:</b> Group J<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 9:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 6:30 AM IST (Jun 17)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(11, 1)">📅 June 20 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-11-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Ecuador vs Curaçao</strong>             <b>Bracket Context:</b> Group E<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 8:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 5:30 AM IST (Jun 21)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(11, 2)">📅 June 25 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-11-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Tunisia vs Netherlands</strong>             <b>Bracket Context:</b> Group F<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jun 26)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(11, 3)">📅 July 03 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-11-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group G Winner vs Best 3rd Place (Groups B/C/F/I/J)</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jul 04)             </div>         </div>         </div></div>`)[0];
+                popup_b25835faa0e110f50bc22c802ed2c7e9.setContent(html_e1df5b7b6e12f231a6caf55abba6df8a);
+            
+        
+
+        marker_0dd87e6997b86aa5b897d593a0c47e40.bindPopup(popup_b25835faa0e110f50bc22c802ed2c7e9)
+        ;
+
+        
+    
+    
+            marker_0dd87e6997b86aa5b897d593a0c47e40.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Kansas City Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0dd87e6997b86aa5b897d593a0c47e40.setIcon(div_icon_0fe3a111f37aae5a389aca2450a7257c);
+            
+    
+            var marker_5252ed8f73f5f16bc7726182bb5ad1ec = L.marker(
+                [39.9008, -75.1675],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_8502756d0c684738d46ce3d072ba880c = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_32ba9f5dff38439d3ca8ec4090057949 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_512e2b3973f90ad6eb12ce42138a1c30 = $(`<div id="html_512e2b3973f90ad6eb12ce42138a1c30" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Philadelphia Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Philadelphia, USA</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(12, 0)">📅 June 14 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-12-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Côte d'Ivoire vs Ecuador</strong>             <b>Bracket Context:</b> Group E<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 11:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 8:30 AM IST (Jun 15)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(12, 1)">📅 June 19 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-12-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Brazil vs Haiti</strong>             <b>Bracket Context:</b> Group C<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 3:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 12:30 AM IST (Jun 20)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(12, 2)">📅 June 25 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-12-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Curaçao vs Côte d'Ivoire</strong>             <b>Bracket Context:</b> Group E<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 4:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 1:30 AM IST (Jun 26)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(12, 3)">📅 July 03 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-12-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group K Runner-up vs Group L Runner-up</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jul 01)             </div>         </div>         </div></div>`)[0];
+                popup_32ba9f5dff38439d3ca8ec4090057949.setContent(html_512e2b3973f90ad6eb12ce42138a1c30);
+            
+        
+
+        marker_5252ed8f73f5f16bc7726182bb5ad1ec.bindPopup(popup_32ba9f5dff38439d3ca8ec4090057949)
+        ;
+
+        
+    
+    
+            marker_5252ed8f73f5f16bc7726182bb5ad1ec.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Philadelphia Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5252ed8f73f5f16bc7726182bb5ad1ec.setIcon(div_icon_8502756d0c684738d46ce3d072ba880c);
+            
+    
+            var marker_32def27b88a17b47b1f6719e49223aad = L.marker(
+                [49.2768, -123.112],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_a22d17e45dc771a97e21c2717aa76f0a = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_69b205a91a4e496d4b1751f4af595462 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_1e5ac784f00d9709b8b7922b8c2b1720 = $(`<div id="html_1e5ac784f00d9709b8b7922b8c2b1720" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>BC Place Vancouver</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Vancouver, Canada</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(13, 0)">📅 June 13 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-13-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Australia vs Türkiye</strong>             <b>Bracket Context:</b> Group D<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 12:00 AM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 9:30 AM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(13, 1)">📅 June 18 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-13-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Canada vs Qatar</strong>             <b>Bracket Context:</b> Group B<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jun 19)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(13, 2)">📅 June 21 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-13-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">New Zealand vs Egypt</strong>             <b>Bracket Context:</b> Group G<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jun 22)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(13, 3)">📅 July 04 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-13-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group D Runner-up vs Group G Winner</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:30 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 8:00 AM IST (Jul 03)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(13, 4)">📅 July 07 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-13-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 85 vs Winner Match 86</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 11:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 8:30 AM IST (Jul 08)             </div>         </div>         </div></div>`)[0];
+                popup_69b205a91a4e496d4b1751f4af595462.setContent(html_1e5ac784f00d9709b8b7922b8c2b1720);
+            
+        
+
+        marker_32def27b88a17b47b1f6719e49223aad.bindPopup(popup_69b205a91a4e496d4b1751f4af595462)
+        ;
+
+        
+    
+    
+            marker_32def27b88a17b47b1f6719e49223aad.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: BC Place Vancouver
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_32def27b88a17b47b1f6719e49223aad.setIcon(div_icon_a22d17e45dc771a97e21c2717aa76f0a);
+            
+    
+            var marker_2e9ecb6a823bf5249069e4d9daf32e9d = L.marker(
+                [20.6819, -103.4627],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_3c9981c9d8291a5fea017cb1ccdb3c4a = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_3c1419f1b0ded37ff3b9c8137580f39a = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_ceae0ac3eddfeb466c62dbea4e45789f = $(`<div id="html_ceae0ac3eddfeb466c62dbea4e45789f" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Guadalajara Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Guadalajara, Mexico</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(14, 0)">📅 June 11 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-14-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Korea Republic vs Czechia</strong>             <b>Bracket Context:</b> Group A<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jun 12)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(14, 1)">📅 June 19 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-14-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Mexico vs Korea Republic</strong>             <b>Bracket Context:</b> Group A<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 1:00 AM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 10:30 AM IST             </div>         </div>                  <a class="date-link" onclick="toggleMatch(14, 2)">📅 June 23 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-14-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Colombia vs Congo DR</strong>             <b>Bracket Context:</b> Group K<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 10:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 7:30 AM IST (Jun 24)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(14, 3)">📅 June 28 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-14-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group A 2nd vs Group C 1st</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jun 29)             </div>         </div>         </div></div>`)[0];
+                popup_3c1419f1b0ded37ff3b9c8137580f39a.setContent(html_ceae0ac3eddfeb466c62dbea4e45789f);
+            
+        
+
+        marker_2e9ecb6a823bf5249069e4d9daf32e9d.bindPopup(popup_3c1419f1b0ded37ff3b9c8137580f39a)
+        ;
+
+        
+    
+    
+            marker_2e9ecb6a823bf5249069e4d9daf32e9d.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Guadalajara Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2e9ecb6a823bf5249069e4d9daf32e9d.setIcon(div_icon_3c9981c9d8291a5fea017cb1ccdb3c4a);
+            
+    
+            var marker_b1d87b3ee57c54ad7e42fef470407977 = L.marker(
+                [25.6691, -100.2444],
+                {
+}
+            ).addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+            var div_icon_960bb0fe69db14396394849f9ec6f207 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background-color: #0a0f1e;\n            border: 2.5px solid #00f0ff;\n            border-radius: 50%;\n            width: 34px; height: 34px;\n            display: flex; align-items: center; justify-content: center;\n            box-shadow: 0 4px 14px rgba(0,240,255,0.5);\n            color: #ffffff; font-size: 16px;\n            cursor: pointer;\"\u003e\n            \u26bd\n        \u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_00a83f3216553c30652c9d1439de14a7 = L.popup({
+  "maxWidth": 330,
+});
+
+        
+            
+                var html_62bd9c8144337e9311a108b75768bd9f = $(`<div id="html_62bd9c8144337e9311a108b75768bd9f" style="width: 100.0%; height: 100.0%;"><div class="stadium-popup">         <h3>Monterrey Stadium</h3>         <p style="margin:-4px 0 12px 0; font-size:11px; color:#64748b; font-weight:600;">📍 Monterrey, Mexico</p>         <p style="font-size:11px; font-weight:800; text-transform:uppercase; color:#475569; margin-bottom:4px;">Match Schedule Calendar:</p>              <a class="date-link" onclick="toggleMatch(15, 0)">📅 June 14 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-15-0" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Sweden vs Tunisia</strong>             <b>Bracket Context:</b> Group F<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 7:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 4:30 AM IST (Jun 15)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(15, 1)">📅 June 20 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-15-1" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Tunisia vs Japan</strong>             <b>Bracket Context:</b> Group F<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 11:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 8:30 AM IST (Jun 21)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(15, 2)">📅 June 24 <span style="float:right; font-size:10px; background:#dcfce7; color:#15803d; padding:1px 5px; border-radius:4px;">Group Stage</span></a>         <div id="details-15-2" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">South Africa vs Korea Republic</strong>             <b>Bracket Context:</b> Group A<br/>             <b>Tournament Stage:</b> Group Stage<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jun 25)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(15, 3)">📅 July 04 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 32</span></a>         <div id="details-15-3" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Group K Winner vs Best 3rd Place (Groups D/E/I/J/L)</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 32<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 5:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 2:30 AM IST (Jun 30)             </div>         </div>                  <a class="date-link" onclick="toggleMatch(15, 4)">📅 July 08 <span style="float:right; font-size:10px; background:#fee2e2; color:#b91c1c; padding:1px 5px; border-radius:4px;">Round of 16</span></a>         <div id="details-15-4" class="match-details-card">             <strong style="color:#1d4ed8; font-size:12px; display:block; margin-bottom:4px; line-height:1.3;">Winner Match 87 vs Winner Match 88</strong>             <b>Bracket Context:</b> Elimination Stage<br/>             <b>Tournament Stage:</b> Round of 16<br/>             <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1; font-size:11px;">                 ⏰ <b>USA Local Time:</b> 6:00 PM ET<br/>                 ⏰ <b>Indian Time (IST):</b> 3:30 AM IST (Jul 09)             </div>         </div>         </div></div>`)[0];
+                popup_00a83f3216553c30652c9d1439de14a7.setContent(html_62bd9c8144337e9311a108b75768bd9f);
+            
+        
+
+        marker_b1d87b3ee57c54ad7e42fef470407977.bindPopup(popup_00a83f3216553c30652c9d1439de14a7)
+        ;
+
+        
+    
+    
+            marker_b1d87b3ee57c54ad7e42fef470407977.bindTooltip(
+                `<div>
+                     Click to reveal schedule index: Monterrey Stadium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b1d87b3ee57c54ad7e42fef470407977.setIcon(div_icon_960bb0fe69db14396394849f9ec6f207);
+            
+    
+            tile_layer_05b701c2cb29209a57327c00fd6c9cb8.addTo(map_162f96e952dcda2cb122f47cdc7929ea);
+        
+    
+                marker_fe3db9ddab20beed0d5a9125ef89ea64.setIcon(div_icon_d5cb834f79ffe5066d60fe4d8b87067c);
+            
+    
+                marker_f2de8125900bc7aa3115b5f59873d98f.setIcon(div_icon_535a5369a6564a9d9837bcaed8b8569d);
+            
+    
+                marker_236e09db9917ea17f485a1f1b9b97968.setIcon(div_icon_d8d1e69ff2718d0330a73f0aa34ea1d6);
+            
+    
+                marker_92d57a916b1d7d350cdf612047bdfc00.setIcon(div_icon_4e021c36aa7b062a001e223fed7b0c67);
+            
+    
+                marker_ab3c60e8408f4ad79be68a130291029e.setIcon(div_icon_ece9fa7c8787365bc2bf724dc0a57a55);
+            
+    
+                marker_84251fc7d0e3aefd58096cf54918729e.setIcon(div_icon_489500b18294bfa052a526fd1e5f3170);
+            
+    
+                marker_542d45b80380cf72aefa29c280c5d8f4.setIcon(div_icon_005f56344093a403b706157f372be506);
+            
+    
+                marker_a002021821ee7744138b3455c2297c8b.setIcon(div_icon_6294114c3300bca642475b48c26c1a29);
+            
+    
+                marker_69fbc4cf5513d4ba5f6e68b5a3126920.setIcon(div_icon_5af734e67282797c59446c6b162d226a);
+            
+    
+                marker_ff74b6ee3083fc40dd7408741341c5c6.setIcon(div_icon_7f38091f3b20de228847528a52b18489);
+            
+    
+                marker_374f8d65507f3d86e11d3ca335e5ea4d.setIcon(div_icon_8cd155508fe292e0756c9373aabe080e);
+            
+    
+                marker_0dd87e6997b86aa5b897d593a0c47e40.setIcon(div_icon_0fe3a111f37aae5a389aca2450a7257c);
+            
+    
+                marker_5252ed8f73f5f16bc7726182bb5ad1ec.setIcon(div_icon_8502756d0c684738d46ce3d072ba880c);
+            
+    
+                marker_32def27b88a17b47b1f6719e49223aad.setIcon(div_icon_a22d17e45dc771a97e21c2717aa76f0a);
+            
+    
+                marker_2e9ecb6a823bf5249069e4d9daf32e9d.setIcon(div_icon_3c9981c9d8291a5fea017cb1ccdb3c4a);
+            
+    
+                marker_b1d87b3ee57c54ad7e42fef470407977.setIcon(div_icon_960bb0fe69db14396394849f9ec6f207);
+            
+</script>
+</html>
